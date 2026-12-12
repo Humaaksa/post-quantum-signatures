@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Shamir threshold seed custody is optimal: universal share-size lower bound, perfect secrecy, sharp MDS distance",
+  "claim": "For custody of a hash-based signer seed split among n custodians so any t recover it and any t-1 learn nothing, the artifact proves in Lean 4 / Mathlib (theorem ShamirCustody.result, no sorry, standard axioms only): (a) UNIVERSAL lower bound: in ANY perfect t-out-of-n scheme -- finite secret type S, finite randomness R, share types A i, exact reconstruction from every t shares, and exact counting secrecy against every t-1 shares (the number of random tapes consistent with a given share tuple and a given secret is independent of the secret) -- every single share satisfies Fintype.card S <= Fintype.card (A i). No perfect scheme, of any design, can store less than one secret-sized share per custodian. (b) Shamir attains the bound exactly: over a finite field F with distinct nonzero evaluation points, coefficient vectors a : Fin t -> F (secret = value at 0 = a 0, shares = values at the points, one field element each) map bijectively to any t shares (reconstruction) and bijectively to (secret, any t-1 shares), so every (secret, share-tuple) pair has exactly one preimage -- perfect secrecy in the exact counting sense of (a), not an asymptotic or computational statement. (c) Sharp minimum distance: distinct sharings differ in at least n-t+1 positions (Singleton/MDS bound), some pair with different secrets differs in exactly n-t+1 positions, and agreement in at least t positions forces equality -- the uniqueness core behind erasure/error correction of corrupted or lost shares. The companion theorem ShamirCustody.instances, verified in the same bundle source, gives the concrete custody contrast for a 32-byte seed: replicated sharing needs C(6,3)=20 pieces = 640 bytes per custodian at 4-of-7 (20x one 32-byte Shamir share) and C(4,2)=6 pieces = 192 bytes at 3-of-5 (6x), while (a)+(b) prove the single secret-sized Shamir share cannot be beaten by any perfect scheme.",
+  "novelty": "Shamir's scheme (1979), the Karnin-Greene-Hellman share-size lower bound, and the Singleton bound are classical; none of that is claimed as new mathematics. What is new in this track is the machine-checked formalization of the full optimality package in one statement: a universal lower bound quantified over all perfect schemes (not just polynomial ones), exact bijective perfect secrecy, sharp MDS distance with a different-secret extremal pair, and concrete 4-of-7 / 3-of-5 seed-custody byte instances. A search on 2026-12-12 found zero occurrences of shamir, secret sharing, lagrange, vandermonde, or minimum distance among 379 research artifacts and zero such titles among 351 open PRs (up to #957). The only custody neighbour is open PR #948, an exact replicated-sharing law: a different construction whose per-custodian cost is exactly the 640-byte figure contrasted here; it proves no universal lower bound, no Shamir secrecy bijection, and no distance bound, and this result does not imply or duplicate it.",
+  "prior_art": [
+    {
+      "reference": "Shamir, How to share a secret, Communications of the ACM 22(11), 1979",
+      "relationship": "Original polynomial threshold scheme formalized in part (b): degree < t polynomial, secret at 0, shares at distinct nonzero points. Classical; this submission claims only the formalized optimality package, not the scheme."
+    },
+    {
+      "reference": "Karnin, Greene, Hellman, On secret sharing systems, IEEE Transactions on Information Theory 29(1), 1983",
+      "relationship": "Classical source of the share-size lower bound for perfect secret sharing, formalized here in part (a) for an abstract finite scheme model with exact counting secrecy, quantified over all perfect schemes."
+    },
+    {
+      "reference": "Singleton, Maximum distance q-nary codes, IEEE Transactions on Information Theory 10(2), 1964; Reed-Solomon codes",
+      "relationship": "Classical Singleton bound d <= n-t+1 for the MDS code underlying Shamir sharing; part (c) formalizes that the bound is attained, sharply, even by a pair with different secrets, plus t-agreement uniqueness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/948",
+      "relationship": "Open PR (checked 2026-12-13, still open): exact replicated-sharing custody law, binom(n,n-t+1) pieces. Different construction; used here only as the concrete cost comparator (640 bytes per custodian at 4-of-7). It has no universal lower bound, Shamir secrecy, or distance result."
+    }
+  ],
+  "research_direction": "Threshold custody of hash-based signer seeds: optimal share size, perfect secrecy, share error correction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/359168.359176",
+        "title": "How to share a secret",
+        "authors": [
+          "Adi Shamir"
+        ],
+        "relationship": "Original threshold scheme formalized in part (b), including reconstruction from t shares and secrecy against t-1 shares, here proved as exact bijections.",
+        "priority_evidence": "Classical 1979 scheme; optimality formalization in this track is the new contribution."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.1983.1056621",
+        "title": "On secret sharing systems",
+        "authors": [
+          "Ehud D. Karnin",
+          "Jonathan W. Greene",
+          "Martin E. Hellman"
+        ],
+        "relationship": "Classical lower bound that perfect secret sharing needs shares at least as large as the secret, formalized abstractly in part (a).",
+        "priority_evidence": "Classical 1983 bound; no prior formalization found in this track."
+      }
+    ],
+    "discovery_basis": "Searched the track on 2026-12-12: shamir / secret sharing / lagrange / vandermonde / minimum distance have zero hits among 379 research artifacts and zero titles among 351 open PRs up to #957; custody appears only in open PR #948 (replicated sharing, a different construction). Shamir 1979, Karnin-Greene-Hellman, and Singleton are classical and cited as such; the Lean formalization (abstract perfect-scheme model, universal lower bound, secrecy bijection, sharp distance, custody instances) was authored for this submission and verified locally with Lean 4.36 / Mathlib, no sorry, standard axioms only (instances: no axioms)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/shamir-threshold-seed-custody-optimality.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/shamir-threshold-seed-custody-optimality.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x835Cd5C512e473f233Df30e1dE72313f07299a6B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the Lean formalization: abstract perfect-scheme lower bound, Shamir reconstruction and perfect-secrecy bijections, Singleton distance with sharpness and t-agreement uniqueness, and 4-of-7 / 3-of-5 custody instances; plus the prior-art search and record, with AI agent assistance. Verified locally, no sorry."
+  },
+  "limitations": "Information-theoretic model only: the secret is one finite-field element / abstract finite type, so a 32-byte seed is one share only under an encoding of the seed as a field element (e.g. GF(2^256) or byte-wise sharing, not formalized here). Perfect secrecy is exact counting secrecy for uniform coefficient/random-tape models; it says nothing about side channels, custodian authentication, verifiable secret sharing against malicious dealers or corrupted shares beyond the distance/uniqueness core (the 2e+s <= n-t errors-and-erasures decoder bound is a counting consequence, not formalized separately), or proactive refresh. Signer state after recovery -- one-time-key reuse across recoveries, XMSS/SPHINCS+ state management -- is out of scope: this bounds custody of the seed, not safe reuse of a recovered signer. No signature 5-tuple is stated; the result is a custody optimality lemma for hash-based signers, not a signing scheme."
+}
